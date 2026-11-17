@@ -1,0 +1,47 @@
+erDiagram
+    tblroles ||--o{ tblusers : "roleid"
+    tblusers ||--o{ tblpromotions : "createdbyuserid"
+    tblcategories ||--o{ tblproducts : "categoryid"
+    tblpromotions ||--o{ tblpromotionproducts : "promotionid"
+    tblproducts ||--o{ tblpromotionproducts : "productid"
+    tblroles {
+        int roleid PK
+        nvarchar(50) name UK
+    }
+    tblusers {
+        int userid PK
+        nvarchar(50) login UK
+        varbinary(64) passwordhash
+        uniqueidentifier passwordsalt
+        nvarchar(50) firstname
+        nvarchar(50) lastname
+        nvarchar(100) email
+        int roleid FK
+        bit isactive
+    }
+    tblcategories {
+        int categoryid PK
+        nvarchar(50) name UK
+    }
+    tblproducts {
+        int productid PK
+        int categoryid FK
+        nvarchar(100) name
+        decimal(10,2) purchaseprice
+        decimal(10,2) saleprice
+        bit isblocked
+    }
+    tblpromotions {
+        int promotionid PK
+        nvarchar(100) name
+        nvarchar(500) description
+        date startdate
+        date enddate
+        int createdbyuserid FK
+    }
+    tblpromotionproducts {
+        int promotionid PK,FK
+        int productid PK,FK
+        decimal(5,2) discountpercent
+    }
+

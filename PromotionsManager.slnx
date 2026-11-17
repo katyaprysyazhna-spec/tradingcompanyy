@@ -1,0 +1,9 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/PromotionsManager.ConsoleApp/PromotionsManager.ConsoleApp.csproj" />
+    <Project Path="src/PromotionsManager.DAL/PromotionsManager.DAL.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/PromotionsManager.DAL.Tests/PromotionsManager.DAL.Tests.csproj" />
+  </Folder>
+</Solution>
