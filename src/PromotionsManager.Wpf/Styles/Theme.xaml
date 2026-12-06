@@ -1,0 +1,23 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <!-- палітра -->
+    <SolidColorBrush x:Key="PrimaryBrush" Color="#2F6FED" />
+    <SolidColorBrush x:Key="PrimaryDarkBrush" Color="#1F4FB5" />
+    <SolidColorBrush x:Key="PrimaryLightBrush" Color="#E8F0FE" />
+    <SolidColorBrush x:Key="WindowBackgroundBrush" Color="#F3F5F9" />
+    <SolidColorBrush x:Key="CardBrush" Color="#FFFFFF" />
+    <SolidColorBrush x:Key="BorderBrushSoft" Color="#D5DAE3" />
+    <SolidColorBrush x:Key="TextBrush" Color="#1F2937" />
+    <SolidColorBrush x:Key="MutedTextBrush" Color="#6B7280" />
+    <SolidColorBrush x:Key="DangerBrush" Color="#D93025" />
+    <SolidColorBrush x:Key="DisabledBrush" Color="#C7CCD6" />
+
+    <!-- кольори статусів акцій -->
+    <SolidColorBrush x:Key="PastBrush" Color="#6B7280" />
+    <SolidColorBrush x:Key="ActiveBrush" Color="#1E8E3E" />
+    <SolidColorBrush x:Key="FutureBrush" Color="#2F6FED" />
+
+    <FontFamily x:Key="AppFont">Segoe UI</FontFamily>
+
+</ResourceDictionary>

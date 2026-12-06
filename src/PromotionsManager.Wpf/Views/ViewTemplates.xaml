@@ -1,0 +1,23 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:vm="clr-namespace:PromotionsManager.ViewModels;assembly=PromotionsManager.ViewModels"
+                    xmlns:views="clr-namespace:PromotionsManager.Wpf.Views">
+
+    <!-- кожній ViewModel відповідає свій View: ContentControl у головному вікні підбирає шаблон автоматично -->
+    <DataTemplate DataType="{x:Type vm:LoginViewModel}">
+        <views:LoginView />
+    </DataTemplate>
+    <DataTemplate DataType="{x:Type vm:MainMenuViewModel}">
+        <views:MainMenuView />
+    </DataTemplate>
+    <DataTemplate DataType="{x:Type vm:PromotionsListViewModel}">
+        <views:PromotionsListView />
+    </DataTemplate>
+    <DataTemplate DataType="{x:Type vm:PromotionEditViewModel}">
+        <views:PromotionEditView />
+    </DataTemplate>
+    <DataTemplate DataType="{x:Type vm:PromotionProductsViewModel}">
+        <views:PromotionProductsView />
+    </DataTemplate>
+
+</ResourceDictionary>

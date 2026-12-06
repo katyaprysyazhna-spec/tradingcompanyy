@@ -1,9 +1,14 @@
 <Solution>
   <Folder Name="/src/">
+    <Project Path="src/PromotionsManager.BL/PromotionsManager.BL.csproj" />
     <Project Path="src/PromotionsManager.ConsoleApp/PromotionsManager.ConsoleApp.csproj" />
     <Project Path="src/PromotionsManager.DAL/PromotionsManager.DAL.csproj" />
+    <Project Path="src/PromotionsManager.ViewModels/PromotionsManager.ViewModels.csproj" />
+    <Project Path="src/PromotionsManager.Wpf/PromotionsManager.Wpf.csproj" />
   </Folder>
   <Folder Name="/tests/">
+    <Project Path="tests/PromotionsManager.BL.Tests/PromotionsManager.BL.Tests.csproj" />
     <Project Path="tests/PromotionsManager.DAL.Tests/PromotionsManager.DAL.Tests.csproj" />
+    <Project Path="tests/PromotionsManager.ViewModels.Tests/PromotionsManager.ViewModels.Tests.csproj" />
   </Folder>
 </Solution>

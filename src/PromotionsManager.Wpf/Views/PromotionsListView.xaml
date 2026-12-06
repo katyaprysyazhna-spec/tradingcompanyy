@@ -1,0 +1,62 @@
+<UserControl x:Class="PromotionsManager.Wpf.Views.PromotionsListView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <TextBlock Grid.Row="0" Text="Акції" Style="{StaticResource HeaderText}" Margin="0,0,0,16" />
+
+        <DockPanel Grid.Row="1" Margin="0,0,0,16">
+            <StackPanel DockPanel.Dock="Left" Orientation="Horizontal" VerticalAlignment="Center">
+                <TextBlock Text="Статус:" VerticalAlignment="Center" Margin="0,0,8,0" FontWeight="SemiBold" />
+                <ComboBox Width="180"
+                          ItemsSource="{Binding FilterOptions}"
+                          DisplayMemberPath="Title"
+                          SelectedItem="{Binding SelectedFilter}" />
+            </StackPanel>
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                <Button Content="Нова акція" Command="{Binding CreateCommand}" />
+                <Button Content="Редагувати" Command="{Binding EditCommand}" Style="{StaticResource SecondaryButton}" />
+                <Button Content="Товари акції" Command="{Binding ProductsCommand}" Style="{StaticResource SecondaryButton}" />
+                <Button Content="Назад" Command="{Binding BackCommand}" Style="{StaticResource SecondaryButton}" Margin="0" />
+            </StackPanel>
+        </DockPanel>
+
+        <DataGrid Grid.Row="2"
+                  ItemsSource="{Binding Items}"
+                  SelectedItem="{Binding SelectedPromotion, Mode=TwoWay}">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="Назва" Binding="{Binding Name}" Width="2*" />
+                <DataGridTemplateColumn Header="Статус" Width="130">
+                    <DataGridTemplateColumn.CellTemplate>
+                        <DataTemplate>
+                            <Border Background="{Binding Status, Converter={StaticResource StatusToBrush}}"
+                                    CornerRadius="10"
+                                    Padding="10,2"
+                                    HorizontalAlignment="Left">
+                                <TextBlock Text="{Binding Status, Converter={StaticResource StatusToText}}"
+                                           Foreground="White"
+                                           FontSize="12"
+                                           FontWeight="SemiBold" />
+                            </Border>
+                        </DataTemplate>
+                    </DataGridTemplateColumn.CellTemplate>
+                </DataGridTemplateColumn>
+                <DataGridTextColumn Header="Початок" Binding="{Binding StartDate, StringFormat=dd.MM.yyyy}" Width="110" />
+                <DataGridTextColumn Header="Завершення" Binding="{Binding EndDate, StringFormat=dd.MM.yyyy}" Width="110" />
+                <DataGridTextColumn Header="Товарів" Binding="{Binding ProductCount}" Width="80" />
+                <DataGridTextColumn Header="Опис" Binding="{Binding Description}" Width="2*" />
+            </DataGrid.Columns>
+        </DataGrid>
+
+        <DockPanel Grid.Row="3" Margin="0,12,0,0">
+            <TextBlock DockPanel.Dock="Right" Text="{Binding CountText}" Style="{StaticResource MutedText}" />
+            <TextBlock Text="{Binding HintText}" Style="{StaticResource MutedText}" />
+        </DockPanel>
+    </Grid>
+</UserControl>

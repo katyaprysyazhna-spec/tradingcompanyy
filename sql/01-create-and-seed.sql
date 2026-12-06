@@ -82,15 +82,15 @@ create table dbo.tblpromotionproducts
 go
 
 insert into dbo.tblroles (name) values
-(N'guest'),
-(N'administrator'),
+(N'гість'),
+(N'адміністратор'),
 (N'менеджер товарів'),
 (N'приймальник товару'),
 (N'покупець'),
 (N'продавець товару'),
 (N'менеджер доставки'),
-(N'registered user'),
-(N'all registered user'),
+(N'зареєстрований користувач'),
+(N'усі зареєстровані користувачі'),
 (N'менеджер роботи з постачальниками'),
 (N'менеджер складу'),
 (N'маркетолог'),
