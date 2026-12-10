@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>@ViewData["Title"] — Менеджер акцій</title>
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+<body>
+    <header class="topbar">
+        <a class="brand" asp-controller="Home" asp-action="Index">Менеджер акцій</a>
+        <nav class="topnav">
+            @if (User.Identity?.IsAuthenticated == true)
+            {
+                if (User.IsPromotionManager())
+                {
+                    <a asp-controller="Promotions" asp-action="Index">Акції</a>
+                }
+                <span class="user">@User.GetFullName() · @User.GetRoleName()</span>
+                <form asp-controller="Account" asp-action="Logout" method="post" class="inline-form">
+                    <button type="submit" class="btn btn-outline">Вийти</button>
+                </form>
+            }
+            else
+            {
+                <a asp-controller="Account" asp-action="Login">Увійти</a>
+            }
+        </nav>
+    </header>
+
+    <main class="container">
+        @if (TempData["Success"] is string successMessage)
+        {
+            <div class="alert alert-success" role="status">@successMessage</div>
+        }
+        @if (TempData["Error"] is string errorMessage)
+        {
+            <div class="alert alert-error" role="alert">@errorMessage</div>
+        }
+
+        @RenderBody()
+    </main>
+
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

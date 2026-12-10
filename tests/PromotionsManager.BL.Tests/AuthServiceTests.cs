@@ -103,6 +103,44 @@ public class AuthServiceTests
     }
 
     [Test]
+    public void Authenticate_OtherRole_ReturnsUserWithoutOpeningSession()
+    {
+        _users.Setup(u => u.GetByLogin("promo")).Returns(MakeUser("Pass1234", RoleIds.Administrator));
+
+        var info = _service.Authenticate("promo", "Pass1234");
+
+        Assert.Multiple(() =>
+        {
+            Assert.That(info.RoleId, Is.EqualTo(RoleIds.Administrator));
+            Assert.That(info.FullName, Is.EqualTo("Ірина Мельник"));
+            Assert.That(_session.IsAuthenticated, Is.False);
+        });
+    }
+
+    [Test]
+    public void Authenticate_WrongPassword_Throws()
+    {
+        _users.Setup(u => u.GetByLogin("promo")).Returns(MakeUser("Pass1234"));
+
+        Assert.Throws<BusinessRuleException>(() => _service.Authenticate("promo", "wrong"));
+    }
+
+    [Test]
+    public void Authenticate_InactiveUser_Throws()
+    {
+        _users.Setup(u => u.GetByLogin("promo")).Returns(MakeUser("Pass1234", isActive: false));
+
+        Assert.Throws<BusinessRuleException>(() => _service.Authenticate("promo", "Pass1234"));
+    }
+
+    [Test]
+    public void Authenticate_EmptyFields_Throws()
+    {
+        Assert.Throws<BusinessRuleException>(() => _service.Authenticate("", ""));
+        _users.Verify(u => u.GetByLogin(It.IsAny<string>()), Times.Never);
+    }
+
+    [Test]
     public void Logout_ClearsSession()
     {
         _users.Setup(u => u.GetByLogin("promo")).Returns(MakeUser("Pass1234"));

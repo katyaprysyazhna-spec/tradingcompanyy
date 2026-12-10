@@ -1,0 +1,14 @@
+@model PromotionFormViewModel
+@{
+    ViewData["Title"] = "Редагування акції";
+}
+
+<div class="card card-form">
+    <h1>Редагування акції</h1>
+    <p class="muted">Редагувати можна лише майбутню акцію.</p>
+    <partial name="_PromotionForm" model="Model" />
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

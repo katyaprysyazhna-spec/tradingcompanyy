@@ -1,0 +1,14 @@
+@model PromotionFormViewModel
+@{
+    ViewData["Title"] = "Нова акція";
+}
+
+<div class="card card-form">
+    <h1>Нова акція</h1>
+    <p class="muted">Дата початку не може бути в минулому, а дата завершення — раніше за дату початку.</p>
+    <partial name="_PromotionForm" model="Model" />
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

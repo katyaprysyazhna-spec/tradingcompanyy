@@ -1,0 +1,33 @@
+@model LoginViewModel
+@{
+    ViewData["Title"] = "Вхід";
+}
+
+<div class="card card-narrow">
+    <h1>Вхід</h1>
+    <p class="muted">Введіть логін і пароль.</p>
+
+    <form asp-action="Login" method="post" novalidate>
+        <input type="hidden" asp-for="ReturnUrl" />
+        <div asp-validation-summary="ModelOnly" class="alert alert-error"></div>
+
+        <div class="field">
+            <label asp-for="Login"></label>
+            <input asp-for="Login" autocomplete="username" autofocus />
+            <span asp-validation-for="Login" class="field-error"></span>
+        </div>
+
+        <div class="field">
+            <label asp-for="Password"></label>
+            <input asp-for="Password" autocomplete="current-password" />
+            <span asp-validation-for="Password" class="field-error"></span>
+        </div>
+
+        <div class="field field-check">
+            <input asp-for="RememberMe" />
+            <label asp-for="RememberMe"></label>
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-block">Увійти</button>
+    </form>
+</div>

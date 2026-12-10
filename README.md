@@ -1,7 +1,7 @@
-# Менеджер акцій (варіант 17) — IW1 Console + IW2 WPF
+# Менеджер акцій (варіант 17) — IW1 Console + IW2 WPF + IW3 MVC
 
 Рівень доступу до даних (DAL) на Entity Framework Core, тести NUnit, консольна демонстрація CRUD (IW1)
-і WPF-застосунок ролі «Менеджер акцій» за патерном MVVM (IW2).
+WPF-застосунок ролі «Менеджер акцій» за патерном MVVM (IW2) і веб-застосунок ASP.NET Core MVC тієї ж ролі (IW3).
 
 ## Структура
 
@@ -17,6 +17,8 @@
 | `src/PromotionsManager.Wpf` | WPF-застосунок: вікна, стилі, шаблони, DI-контейнер (IW2) |
 | `tests/PromotionsManager.BL.Tests` | модульні тести бізнес-логіки (IW2) |
 | `tests/PromotionsManager.ViewModels.Tests` | тести ViewModel-ів (IW2) |
+| `src/PromotionsManager.Mvc` | ASP.NET Core MVC: контролери, моделі представлення, AutoMapper, DI, cookie-автентифікація, політика авторизації (IW3) |
+| `tests/PromotionsManager.Mvc.Tests` | тести контролерів, валідації, мапінгу й авторизації (IW3) |
 
 ## IW2: що вміє роль «Менеджер акцій»
 
@@ -40,6 +42,28 @@ MVVM з командами `ICommand`, валідація даних (`INotifyDa
 |---|---|---|
 | `promo`, `promo2` | менеджер акцій | вхід дозволено |
 | `admin` | адміністратор | відмова в доступі |
+
+## IW3: ASP.NET Core MVC
+
+Веб-застосунок тієї ж ролі «Менеджер акцій»; використовує **ті самі класи бізнес-логіки** (`PromotionsManager.BL`), що й WPF.
+
+| Вимога | Де реалізовано |
+|---|---|
+| MVC-проєкт | `src/PromotionsManager.Mvc` (`Controllers`, `Models`, `Views`) |
+| Класи бізнес-логіки | `IPromotionService`, `IAuthService` з `PromotionsManager.BL` |
+| Інверсія залежностей | контролери отримують сервіси через конструктор; реєстрація в `Program.cs` (DbContext, DAL і сервіси — scoped) |
+| AutoMapper (DTO ↔ моделі представлення) | `Infrastructure/MappingProfile.cs`: `PromotionInfo` → `PromotionListItemViewModel` / `PromotionFormViewModel` тощо |
+| Валідація даних | DataAnnotations у `Models/*` (+ `IValidatableObject`), клієнтська валідація (jQuery Validation), правила бізнес-логіки показуються в формі |
+| Автентифікація | cookie-автентифікація, `AccountController` |
+| Авторизація | політика `PromotionManager` (`[Authorize(Policy = ...)]` на `PromotionsController`) |
+| Користувачі без привілеїв | `admin` **може увійти**, але отримує сторінку «Доступ заборонено» (403) на `/Promotions`; в меню немає пунктів акцій |
+| Тести контролерів | `tests/PromotionsManager.Mvc.Tests` (NUnit + Moq) |
+
+Функції ролі: вхід, стартова сторінка з меню, список акцій, фільтр за статусом (минулі / активні / майбутні),
+створення акції, редагування лише майбутньої, додавання/вилучення товарів зі знижкою, вихід.
+
+Запуск: стартовий проєкт `PromotionsManager.Mvc`, **F5** (адреса `http://localhost:5080`).
+Рядок підключення — `src/PromotionsManager.Mvc/appsettings.json`. Логіни: `promo` / `Pass1234` (повний доступ), `admin` / `Pass1234` (вхід є, доступу до акцій немає).
 
 ## Запуск (Visual Studio)
 

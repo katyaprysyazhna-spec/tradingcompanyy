@@ -1,0 +1,68 @@
+@model PromotionsIndexViewModel
+@using PromotionsManager.BL
+@{
+    ViewData["Title"] = "Акції";
+}
+
+<div class="page-head">
+    <h1>Акції</h1>
+    <a class="btn btn-primary" asp-action="Create">Створити акцію</a>
+</div>
+
+<form method="get" asp-action="Index" class="filter">
+    <label for="status">Статус</label>
+    <select id="status" name="status" onchange="this.form.submit()">
+        <option value="" selected="@(Model.Status is null)">Усі</option>
+        <option value="@PromotionStatus.Past" selected="@(Model.Status == PromotionStatus.Past)">Минулі</option>
+        <option value="@PromotionStatus.Active" selected="@(Model.Status == PromotionStatus.Active)">Активні</option>
+        <option value="@PromotionStatus.Future" selected="@(Model.Status == PromotionStatus.Future)">Майбутні</option>
+    </select>
+    <noscript><button type="submit" class="btn btn-outline">Показати</button></noscript>
+</form>
+
+@if (Model.Items.Count == 0)
+{
+    <div class="card"><p class="muted">Акцій із таким статусом немає.</p></div>
+}
+else
+{
+    <div class="card card-table">
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>Назва</th>
+                    <th>Початок</th>
+                    <th>Завершення</th>
+                    <th>Статус</th>
+                    <th class="num">Товарів</th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model.Items)
+                {
+                    <tr>
+                        <td>
+                            <strong>@item.Name</strong>
+                            @if (!string.IsNullOrWhiteSpace(item.Description))
+                            {
+                                <div class="muted small">@item.Description</div>
+                            }
+                        </td>
+                        <td>@Formatting.Date(item.StartDate)</td>
+                        <td>@Formatting.Date(item.EndDate)</td>
+                        <td><span class="badge @item.StatusCss">@item.StatusText</span></td>
+                        <td class="num">@item.ProductCount</td>
+                        <td class="actions">
+                            <a class="btn btn-small btn-outline" asp-action="Products" asp-route-id="@item.PromotionId">Товари</a>
+                            @if (item.CanEdit)
+                            {
+                                <a class="btn btn-small btn-primary" asp-action="Edit" asp-route-id="@item.PromotionId">Редагувати</a>
+                            }
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+}

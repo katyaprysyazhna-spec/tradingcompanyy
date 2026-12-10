@@ -1,0 +1,12 @@
+@{
+    ViewData["Title"] = "Доступ заборонено";
+}
+
+<div class="card card-narrow">
+    <h1>Доступ заборонено</h1>
+    <p class="muted">
+        Ви увійшли в систему, але вашій ролі не надано доступ до цієї сторінки.
+        Функції з акціями доступні лише ролі «менеджер акцій».
+    </p>
+    <a class="btn btn-primary" asp-controller="Home" asp-action="Index">На головну</a>
+</div>

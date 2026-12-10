@@ -1,0 +1,19 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- 14.0.0 — остання безкоштовна (MIT) версія AutoMapper -->
+    <PackageReference Include="AutoMapper" Version="14.0.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\PromotionsManager.BL\PromotionsManager.BL.csproj" />
+    <ProjectReference Include="..\PromotionsManager.DAL\PromotionsManager.DAL.csproj" />
+  </ItemGroup>
+
+</Project>

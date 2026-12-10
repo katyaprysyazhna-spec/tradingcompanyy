@@ -1,0 +1,23 @@
+@{
+    ViewData["Title"] = "Головна";
+}
+
+<div class="card card-narrow">
+    <h1>Вітаємо, @User.GetFullName()!</h1>
+    <p class="muted">Роль: @User.GetRoleName()</p>
+
+    @if (User.IsPromotionManager())
+    {
+        <h2>Меню</h2>
+        <div class="menu">
+            <a class="btn btn-primary btn-block" asp-controller="Promotions" asp-action="Index">Акції</a>
+            <a class="btn btn-primary btn-block" asp-controller="Promotions" asp-action="Create">Створити акцію</a>
+        </div>
+    }
+    else
+    {
+        <div class="alert alert-error">
+            У вашої ролі немає прав для роботи з акціями. Увійдіть як менеджер акцій.
+        </div>
+    }
+</div>

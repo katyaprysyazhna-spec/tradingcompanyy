@@ -18,6 +18,20 @@ public sealed class AuthService : IAuthService
 
     public UserInfo Login(string login, string password)
     {
+        var info = Authenticate(login, password);
+
+        if (info.RoleId != RoleIds.PromotionManager)
+        {
+            throw new BusinessRuleException(
+                "Вашій ролі не надано доступ до цього застосунку. Увійдіть як менеджер акцій.");
+        }
+
+        _session.SignIn(info);
+        return info;
+    }
+
+    public UserInfo Authenticate(string login, string password)
+    {
         if (string.IsNullOrWhiteSpace(login) || string.IsNullOrEmpty(password))
         {
             throw new BusinessRuleException("Введіть логін і пароль.");
@@ -31,22 +45,13 @@ public sealed class AuthService : IAuthService
             throw new BusinessRuleException("Невірний логін або пароль.");
         }
 
-        if (user.RoleId != RoleIds.PromotionManager)
-        {
-            throw new BusinessRuleException(
-                "Вашій ролі не надано доступ до цього застосунку. Увійдіть як менеджер акцій.");
-        }
-
         var role = _roles.GetById(user.RoleId);
-        var info = new UserInfo(
+        return new UserInfo(
             user.UserId,
             user.Login,
             $"{Capitalize(user.FirstName)} {Capitalize(user.LastName)}".Trim(),
             user.RoleId,
             role?.Name ?? string.Empty);
-
-        _session.SignIn(info);
-        return info;
     }
 
     public void Logout() => _session.SignOut();

@@ -1,0 +1,109 @@
+@model PromotionProductsPageViewModel
+@{
+    ViewData["Title"] = "Товари акції";
+    var promotion = Model.Promotion;
+}
+
+<div class="page-head">
+    <div>
+        <h1>Товари акції «@promotion.Name»</h1>
+        <p class="muted">
+            @Formatting.Date(promotion.StartDate) – @Formatting.Date(promotion.EndDate)
+            · <span class="badge @promotion.StatusCss">@promotion.StatusText</span>
+        </p>
+    </div>
+    <a class="btn btn-outline" asp-action="Index">До списку акцій</a>
+</div>
+
+@if (promotion.CanEdit)
+{
+    <div class="card card-form">
+        <h2>Додати товар</h2>
+        <form asp-action="AddProduct" asp-route-id="@promotion.PromotionId" method="post">
+            <div asp-validation-summary="ModelOnly" class="alert alert-error"></div>
+
+            <div class="field-row">
+                <div class="field field-wide">
+                    <label for="ProductId">Товар</label>
+                    <select id="ProductId" name="ProductId"
+                            data-val="true" data-val-required="Оберіть товар.">
+                        <option value="">— оберіть товар —</option>
+                        @foreach (var product in Model.AvailableProducts)
+                        {
+                            <option value="@product.ProductId" selected="@(Model.AddProduct.ProductId == product.ProductId)">@product.DisplayName</option>
+                        }
+                    </select>
+                    @Html.ValidationMessage("ProductId", new { @class = "field-error" })
+                </div>
+
+                <div class="field">
+                    <label for="DiscountPercent">Знижка, %</label>
+                    <input id="DiscountPercent" name="DiscountPercent" type="number" step="0.01" min="0.01" max="90"
+                           value="@Model.AddProduct.DiscountPercent"
+                           data-val="true"
+                           data-val-required="Вкажіть знижку."
+                           data-val-range="Знижка має бути більшою за 0 і не більшою за 90 %."
+                           data-val-range-min="0.01"
+                           data-val-range-max="90" />
+                    @Html.ValidationMessage("DiscountPercent", new { @class = "field-error" })
+                </div>
+            </div>
+
+            @if (Model.AvailableProducts.Count == 0)
+            {
+                <p class="muted small">Усі доступні товари вже додано до цієї акції.</p>
+            }
+
+            <button type="submit" class="btn btn-primary">Додати</button>
+        </form>
+    </div>
+}
+else
+{
+    <div class="alert alert-info">Склад акції можна змінювати лише доти, доки вона майбутня.</div>
+}
+
+@if (Model.Products.Count == 0)
+{
+    <div class="card"><p class="muted">До акції ще не додано жодного товару.</p></div>
+}
+else
+{
+    <div class="card card-table">
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>Товар</th>
+                    <th class="num">Ціна</th>
+                    <th class="num">Знижка</th>
+                    <th class="num">Ціна зі знижкою</th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model.Products)
+                {
+                    <tr>
+                        <td>@item.ProductName</td>
+                        <td class="num">@Formatting.Money(item.SalePrice)</td>
+                        <td class="num">@Formatting.Percent(item.DiscountPercent)</td>
+                        <td class="num"><strong>@Formatting.Money(item.DiscountedPrice)</strong></td>
+                        <td class="actions">
+                            @if (promotion.CanEdit)
+                            {
+                                <form asp-action="RemoveProduct" asp-route-id="@promotion.PromotionId" method="post" class="inline-form">
+                                    <input type="hidden" name="productId" value="@item.ProductId" />
+                                    <button type="submit" class="btn btn-small btn-outline">Вилучити</button>
+                                </form>
+                            }
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+}
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
